@@ -1,5 +1,4 @@
 $kind: http-request
-name: Poll for Safety Scan Status
 url: "{{baseUrl}}/run/:id"
 method: GET
 pathVariables:
@@ -7,14 +6,14 @@ pathVariables:
 auth:
   type: jwt
   credentials:
-    isSecretBase64Encoded: true
-    secret: "{{jwtSecret}}"
     algorithm: HS256
-    payload: "{}"
+    secret: "{{jwtSecret}}"
+    isSecretBase64Encoded: true
     addTokenTo: header
-    headerPrefix: Bearer
+    payload: "{}"
     queryParamKey: token
     header: "{}"
+    headerPrefix: Bearer
 scripts:
   - type: afterResponse
     code: |-

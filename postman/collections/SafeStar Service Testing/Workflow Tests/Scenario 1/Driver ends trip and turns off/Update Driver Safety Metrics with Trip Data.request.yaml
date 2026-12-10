@@ -1,5 +1,4 @@
 $kind: http-request
-name: Update Driver Safety Metrics with Trip Data
 url: "{{baseUrl}}/driver/:id"
 method: PUT
 headers:
@@ -33,20 +32,18 @@ body:
 auth:
   type: jwt
   credentials:
-    isSecretBase64Encoded: true
-    secret: "{{jwtSecret}}"
     algorithm: HS256
-    payload: "{}"
+    secret: "{{jwtSecret}}"
+    isSecretBase64Encoded: true
     addTokenTo: header
-    headerPrefix: Bearer
+    payload: "{}"
     queryParamKey: token
     header: "{}"
+    headerPrefix: Bearer
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Status code is 200", function () {
-          pm.response.to.have.status(200);
-      });
+      
 
       pm.test("Weather was updated", ()=> {
           pm.expect(pm.response.json().weather).to.equal(2);

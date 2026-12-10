@@ -1,5 +1,4 @@
 $kind: http-request
-name: Update Vehicle Profile Upon Scan Completion
 url: "{{baseUrl}}/vehicle/:id"
 method: PATCH
 headers:
@@ -15,12 +14,12 @@ body:
 auth:
   type: jwt
   credentials:
-    isSecretBase64Encoded: true
-    secret: "{{jwtSecret}}"
     algorithm: HS256
-    payload: "{}"
+    secret: "{{jwtSecret}}"
+    isSecretBase64Encoded: true
     addTokenTo: header
-    headerPrefix: Bearer
+    payload: "{}"
     queryParamKey: token
     header: "{}"
+    headerPrefix: Bearer
 order: 3000
